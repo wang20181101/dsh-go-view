@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-view",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "DSH Go single plugin for Phone DSH entry (desktop) and Phone host LAN reverse proxy (phone).",
   "type": "module",
   "exports": {
