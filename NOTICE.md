@@ -17,6 +17,6 @@ patches; and it adds the `/__dshgo_phone_host__/info` and `/__dshgo_phone_host__
 [`ccch1mneyyy/dsh-Go`](https://github.com/ccch1mneyyy/dsh-Go) `runtime/agent-host/lib/gateway/` (AGPL-3.0-only)
 to prototype running the desktop pairing Gateway inside the phone plugin. See `LICENSES/dsh-go-AGPL-3.0.txt`.
 
-The phone-side adapter in `lib/phone-gateway.js` is original to this plugin. This PoC only validates the
-pairing/Noise handshake and the `dshgo://pair` link; the phone bridge does not yet expose a standalone
-Agent Host HTTP surface, so paired-host session features are not expected to work reliably.
+The phone-side adapter in `lib/phone-gateway.js` is original to this plugin. It validates the
+pairing/Noise handshake and adds a minimal Agent Host compatible HTTP facade so a paired desktop DSH Go
+can discover and connect to the phone's existing DSH Web. It is not a complete standalone Agent Host.

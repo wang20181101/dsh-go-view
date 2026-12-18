@@ -37,7 +37,7 @@
 - 手机主机的反向代理实现基于 MIT 许可的 dshgo 作品，署名见 `NOTICE.md` 和 `LICENSES/dshgo-MIT.txt`。
 - 0.3.4 的实验性网关复用了 AGPL-3.0 许可的 DSH Go 网关协议代码，署名与许可证见 `NOTICE.md` 和 `LICENSES/dsh-go-AGPL-3.0.txt`；整体按 `MIT AND AGPL-3.0-only` 分发。
 
-## 实验性：手机端主机网关 PoC（0.3.4）
+## 实验性：手机端主机网关 PoC（0.3.4–0.3.5）
 
 手机 DSH Go 的 Agent Host 内嵌在 `dsh-go-bridge` 中，没有电脑版独立的 `~/.dsh-go/agents/host.json` 与 `/dsh-go/v1/gateway`。因此 0.3.3 的「连接手机主机」在真机上会报找不到 `host.json`。
 
@@ -47,4 +47,6 @@
 2. 生成真实的 `dshgo://pair?v=1&k=…&s=…&n=…&a=…` 链接并复制到电脑剪贴板；
 3. 接受电脑 DSH Go 的 Noise IK 握手，把配对电脑记录到 `$DSH_HOME/dsh-go/phone-gateway/gateway/devices.json`。
 
-**PoC 边界**：只验证配对/握手链路。手机桥接尚无独立 Agent Host HTTP 面，`lib/phone-gateway.js` 里 `agents` 流暂时指向手机现有 DSH Web 端口，所以电脑端完成配对后，读取 Agent 会话等功能不保证可用；不要把它当稳定版。测试：`node --test test/gateway-poc.test.mjs`。
+0.3.5 在插件内补了一个最小的 **Agent Host 兼容 HTTP 外观**（仅监听手机回环，只能经已通过 Noise 认证的 `agents` 流到达）：回答电脑端配对后的 `/dsh-go/v1/agent-host?ping=1` 与 `/dsh-go/v1/dsh`，告诉电脑“手机 DSH 正在运行、回环端口与启动令牌”。电脑随后通过网关的 `dsh` 流连接手机现有 DSH Web，从而看到手机上的会话与工作区。
+
+**PoC 边界**：这是面向“电脑端看手机 DSH Go”的最小实验实现，不是稳定版。`agents` 流除存活检查与 DSH 发现外，其余独立 Agent Host 接口（外部 Agent 管理、蜂巢等）尚未实现；手机进程/引擎重启后的重连、令牌轮换、多电脑配对和后台存活仍需继续验证。测试：`node --test test/gateway-poc.test.mjs`。
