@@ -20,3 +20,9 @@ to prototype running the desktop pairing Gateway inside the phone plugin. See `L
 The phone-side adapter in `lib/phone-gateway.js` is original to this plugin. It validates the
 pairing/Noise handshake and adds a minimal Agent Host compatible HTTP facade so a paired desktop DSH Go
 can discover and connect to the phone's existing DSH Web. It is not a complete standalone Agent Host.
+
+## Pairing QR code
+
+`lib/vendor/qrcode-generator.mjs` is the standalone ESM build of
+[`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator) v2.0.4 by Kazuhiko Arase,
+distributed under the MIT License. See `LICENSES/qrcode-generator-MIT.txt`.
