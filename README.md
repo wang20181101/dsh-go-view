@@ -31,7 +31,20 @@
 
 ## 说明
 
-- 「手机 DSH Go 网页端」是用默认浏览器打开手机上的 DSH 网页版；要直接在电脑 DSH Go 客户端里看手机会话，用「连接手机主机」完成主机配对，之后在「切换主机」里选择手机。
-- 新版本在手机主机代理上增加了 `POST /__dshgo_phone_host__/pair` 端点：电脑端 go-view 面板调用它，手机插件再向手机本机 Agent Host 的 `/dsh-go/v1/gateway` 发送 `{"action":"pair"}` 并取回 `dshgo://pair?...` 配对链接。配对后手机以「已配对的电脑主机」出现在切换主机里。
+- 「手机 DSH Go 网页端」是用默认浏览器打开手机上的 DSH 网页版，这是目前稳定的手机访问方式。电脑端 DSH Go「切换主机」里的手机主机配对在 0.3.4 仍是实验性 PoC，见下文。
+- 手机主机代理提供 `POST /__dshgo_phone_host__/pair` 端点：电脑端 go-view 面板调用它，手机端旧版会尝试向独立 Agent Host 的 `/dsh-go/v1/gateway` 取配对链接，但手机 DSH Go 实际没有这个独立网关。0.3.4 改为插件内自带实验性网关。
 - 旧插件 `dshgo-phone-open`、`dshgo-phone-host` 已合并到本仓库并归档。
 - 手机主机的反向代理实现基于 MIT 许可的 dshgo 作品，署名见 `NOTICE.md` 和 `LICENSES/dshgo-MIT.txt`。
+- 0.3.4 的实验性网关复用了 AGPL-3.0 许可的 DSH Go 网关协议代码，署名与许可证见 `NOTICE.md` 和 `LICENSES/dsh-go-AGPL-3.0.txt`；整体按 `MIT AND AGPL-3.0-only` 分发。
+
+## 实验性：手机端主机网关 PoC（0.3.4）
+
+手机 DSH Go 的 Agent Host 内嵌在 `dsh-go-bridge` 中，没有电脑版独立的 `~/.dsh-go/agents/host.json` 与 `/dsh-go/v1/gateway`。因此 0.3.3 的「连接手机主机」在真机上会报找不到 `host.json`。
+
+0.3.4 在手机端 `lib/phone-gateway.js` 中内嵌了一份电脑版配对网关协议（`lib/gateway/`，来自 DSH Go 的 AGPL-3.0 实现），点「连接手机主机」时由手机插件自己：
+
+1. 在局域网监听随机 TCP 端口（PoC 关闭 UDP 发现，配对链接直接带地址）；
+2. 生成真实的 `dshgo://pair?v=1&k=…&s=…&n=…&a=…` 链接并复制到电脑剪贴板；
+3. 接受电脑 DSH Go 的 Noise IK 握手，把配对电脑记录到 `$DSH_HOME/dsh-go/phone-gateway/gateway/devices.json`。
+
+**PoC 边界**：只验证配对/握手链路。手机桥接尚无独立 Agent Host HTTP 面，`lib/phone-gateway.js` 里 `agents` 流暂时指向手机现有 DSH Web 端口，所以电脑端完成配对后，读取 Agent 会话等功能不保证可用；不要把它当稳定版。测试：`node --test test/gateway-poc.test.mjs`。

@@ -1,7 +1,7 @@
 {
   "name": "dsh-go-view",
-  "version": "0.3.3",
-  "description": "DSH Go single plugin for Phone DSH entry (desktop) and Phone host LAN reverse proxy (phone).",
+  "version": "0.3.4",
+  "description": "DSH Go single plugin for Phone DSH entry (desktop) and Phone host LAN reverse proxy (phone), with an experimental phone-side pairing gateway PoC.",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -23,7 +23,7 @@
   "engines": {
     "dsh": ">=0.3.0-rc.1 <0.4.0-0"
   },
-  "license": "MIT",
+  "license": "MIT AND AGPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wang20181101/dsh-go-view.git"
