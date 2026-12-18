@@ -1,0 +1,81 @@
+{
+  "name": "dsh-go-view",
+  "version": "0.3.0",
+  "description": "DSH Go single plugin for Phone DSH entry (desktop) and Phone host LAN reverse proxy (phone).",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "LICENSES"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wang20181101/dsh-go-view.git"
+  },
+  "homepage": "https://github.com/wang20181101/dsh-go-view#readme",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-go",
+    "phone",
+    "lan",
+    "proxy"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "手机 DSH",
+      "en": "Phone DSH"
+    },
+    "icon": "globe",
+    "contributes": {
+      "composer.tools": [
+        {
+          "id": "open-phone-view",
+          "label": {
+            "zh": "go-view",
+            "en": "go-view"
+          },
+          "icon": "globe",
+          "panel": "phone-view"
+        }
+      ],
+      "panels": [
+        {
+          "id": "phone-view",
+          "title": {
+            "zh": "手机 DSH",
+            "en": "Phone DSH"
+          },
+          "icon": "globe",
+          "placement": [
+            "chat.panel",
+            "features",
+            "plugin"
+          ]
+        }
+      ]
+    }
+  }
+}

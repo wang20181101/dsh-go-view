@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dshgoPhoneHostGradient" x1="8" y1="5" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FD6F2"/>
+      <stop offset="0.55" stop-color="#4384F4"/>
+      <stop offset="1" stop-color="#5560E8"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="5.2" width="14.2" height="25.6" rx="3.6" stroke="url(#dshgoPhoneHostGradient)" stroke-width="2.2"/>
+  <path d="M12.1 26.2h4" stroke="url(#dshgoPhoneHostGradient)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23 11.2a7.6 7.6 0 0 1 6.9 6.8" stroke="url(#dshgoPhoneHostGradient)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M23 6.4a12.3 12.3 0 0 1 11 11" stroke="url(#dshgoPhoneHostGradient)" stroke-width="2.1" stroke-linecap="round" opacity="0.65"/>
+</svg>

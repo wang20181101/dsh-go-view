@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Phone DSH",
+    "description": "One DSH Go native plugin: on the desktop it adds a Phone DSH entry to save and copy the phone host URL; on the phone it runs the Phone host LAN reverse proxy and shows the host status and addresses."
+  }
+}
