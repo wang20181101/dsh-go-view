@@ -1,7 +1,7 @@
 {
   "name": "dsh-go-view",
   "version": "0.3.8",
-  "description": "DSH Go single plugin for Phone DSH entry (desktop) and Phone host LAN reverse proxy (phone), with pairing QR and an experimental phone-side pairing gateway PoC.",
+  "description": "DSH Go single plugin for Phone DSH entry (desktop) and Phone host LAN reverse proxy (phone; off by default with an enable switch), pairing QR, and a local experience browser panel.",
   "type": "module",
   "exports": {
     ".": "./index.js",
